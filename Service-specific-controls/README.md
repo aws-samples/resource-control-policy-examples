@@ -48,6 +48,13 @@
 |[Deny deletion and only allow specific roles](Cognito-Deny-deletion-and-only-allow-specific-roles.json) |Prevent accidental or intentional deletion of Cognito user pools or domains, except by specific privileged roles. Replace `[PRIVILEGED_ROLE]` with the actual role name authorized to perform deletions.|
 
 
+**Amazon Transcribe**
+
+| Included Policy | Rationale |
+|-------------|-------------|
+|[Restrict transcription output to an approved Amazon S3 location and AWS KMS key](Transcribe-Restrict-transcription-output-to-approved-S3-location-and-KMS-key.json) |Require standard transcription jobs created with `StartTranscriptionJob` to write to an approved S3 bucket and prefix and use an approved KMS key. Replace `[APPROVED_OUTPUT_BUCKET_NAME]` with the bucket name without `s3://`, `[APPROVED_OUTPUT_PREFIX]` with the prefix without leading or trailing slashes, and the KMS placeholders with a full KMS key ARN. Requests that omit any of these output parameters are denied. This policy does not cover medical transcription, medical scribe, or call analytics jobs.|
+
+
 **AWS STS**
 
 

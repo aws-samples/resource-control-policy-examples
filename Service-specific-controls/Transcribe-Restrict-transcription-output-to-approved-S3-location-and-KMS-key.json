@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyTranscriptionOutsideApprovedBucket",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "transcribe:StartTranscriptionJob",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "transcribe:OutputBucketName": "[APPROVED_OUTPUT_BUCKET_NAME]"
+        }
+      }
+    },
+    {
+      "Sid": "DenyTranscriptionOutsideApprovedPrefix",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "transcribe:StartTranscriptionJob",
+      "Resource": "*",
+      "Condition": {
+        "StringNotLike": {
+          "transcribe:OutputKey": "[APPROVED_OUTPUT_PREFIX]/*"
+        }
+      }
+    },
+    {
+      "Sid": "DenyTranscriptionWithoutApprovedKey",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "transcribe:StartTranscriptionJob",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "transcribe:OutputEncryptionKMSKeyId": "arn:aws:kms:[REGION]:[ACCOUNT_ID]:key/[KEY_ID]"
+        }
+      }
+    }
+  ]
+}
